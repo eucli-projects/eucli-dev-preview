@@ -1,0 +1,9 @@
+{
+  "$comment": "eucli-dev-preview 独立跨仓试用编排工具动作清单",
+  "actions": {
+    "build": "cargo build --release",
+    "test": "cargo test",
+    "verify-static": "cargo clippy --all-targets -- -D warnings",
+    "verify-unit": "cargo test"
+  }
+}
