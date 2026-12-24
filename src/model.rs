@@ -160,7 +160,10 @@ impl Preset {
 
             let has_repo = step.repo.as_deref().is_some_and(|s| !s.trim().is_empty());
             let has_action = step.action.as_deref().is_some_and(|s| !s.trim().is_empty());
-            let has_command = step.command.as_deref().is_some_and(|s| !s.trim().is_empty());
+            let has_command = step
+                .command
+                .as_deref()
+                .is_some_and(|s| !s.trim().is_empty());
             match (has_repo, has_action, has_command) {
                 (true, true, false) | (false, false, true) => {}
                 _ => {

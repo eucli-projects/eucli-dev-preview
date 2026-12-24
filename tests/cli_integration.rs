@@ -73,8 +73,11 @@ function shutdown() {{
             action_name: "node launch.mjs"
         }
     });
-    fs::write(&manifest_path, serde_json::to_string_pretty(&manifest).unwrap())
-        .expect("write eucli-run.json");
+    fs::write(
+        &manifest_path,
+        serde_json::to_string_pretty(&manifest).unwrap(),
+    )
+    .expect("write eucli-run.json");
 }
 
 fn read_events(events_file: &Path) -> Vec<Value> {
@@ -120,7 +123,11 @@ fn preset_crud_and_validation_in_isolated_store() {
         ])
         .output()
         .expect("register");
-    assert!(reg.status.success(), "{}", String::from_utf8_lossy(&reg.stderr));
+    assert!(
+        reg.status.success(),
+        "{}",
+        String::from_utf8_lossy(&reg.stderr)
+    );
 
     // Duplicate without --force fails
     let dup = Command::new(bin_path())
@@ -153,7 +160,13 @@ fn preset_crud_and_validation_in_isolated_store() {
 
     // List & show work
     let list_out = Command::new(bin_path())
-        .args(["--store", store.to_str().unwrap(), "preset", "list", "--json"])
+        .args([
+            "--store",
+            store.to_str().unwrap(),
+            "preset",
+            "list",
+            "--json",
+        ])
         .output()
         .expect("list");
     assert!(list_out.status.success());
@@ -200,13 +213,25 @@ fn preset_crud_and_validation_in_isolated_store() {
 
     // Remove works
     let rm = Command::new(bin_path())
-        .args(["--store", store.to_str().unwrap(), "preset", "remove", "pair-demo"])
+        .args([
+            "--store",
+            store.to_str().unwrap(),
+            "preset",
+            "remove",
+            "pair-demo",
+        ])
         .output()
         .expect("remove");
     assert!(rm.status.success());
 
     let list_after = Command::new(bin_path())
-        .args(["--store", store.to_str().unwrap(), "preset", "list", "--json"])
+        .args([
+            "--store",
+            store.to_str().unwrap(),
+            "preset",
+            "list",
+            "--json",
+        ])
         .output()
         .expect("list after");
     let listed_after: Value = serde_json::from_slice(&list_after.stdout).unwrap();
@@ -320,10 +345,12 @@ fn run_two_step_preset_interpolates_outputs_vars_overrides_and_stops_in_reverse(
     assert_eq!(receipt["preset"], "svc-ui");
     assert_eq!(receipt["steps"].as_array().unwrap().len(), 2);
     assert_eq!(receipt["steps"][0]["outputs"]["accessKey"], "abc/123+xyz=");
-    assert_eq!(receipt["steps"][1]["outputs"]["cdpUrl"], "http://127.0.0.1:42201");
+    assert_eq!(
+        receipt["steps"][1]["outputs"]["cdpUrl"],
+        "http://127.0.0.1:42201"
+    );
 
-    let file_json: Value =
-        serde_json::from_str(&fs::read_to_string(&ready_file).unwrap()).unwrap();
+    let file_json: Value = serde_json::from_str(&fs::read_to_string(&ready_file).unwrap()).unwrap();
     assert_eq!(file_json, receipt);
 
     let mut stdin = child.stdin.take().unwrap();
@@ -340,7 +367,15 @@ fn run_two_step_preset_interpolates_outputs_vars_overrides_and_stops_in_reverse(
     assert_eq!(evs[1]["label"], "ui-branch");
     assert_eq!(
         evs[1]["argv"],
-        json!(["--box-url", "http://127.0.0.1:42100", "--box-key", "abc/123+xyz=", "--tag", "pilot", "--headless"])
+        json!([
+            "--box-url",
+            "http://127.0.0.1:42100",
+            "--box-key",
+            "abc/123+xyz=",
+            "--tag",
+            "pilot",
+            "--headless"
+        ])
     );
     assert_eq!(evs[1]["extraEnv"], "from-http://127.0.0.1:42100");
 

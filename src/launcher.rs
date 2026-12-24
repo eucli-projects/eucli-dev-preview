@@ -42,10 +42,9 @@ fn quote_extra_arg(arg: &str) -> String {
     if arg.is_empty() {
         return "''".to_string();
     }
-    if arg
-        .chars()
-        .all(|c| c.is_ascii_alphanumeric() || matches!(c, '/' | '.' | '_' | '-' | ':' | '=' | '+' | '@'))
-    {
+    if arg.chars().all(|c| {
+        c.is_ascii_alphanumeric() || matches!(c, '/' | '.' | '_' | '-' | ':' | '=' | '+' | '@')
+    }) {
         return arg.to_string();
     }
     format!("'{}'", arg.replace('\'', "'\\''"))
@@ -196,7 +195,8 @@ impl RunningStep {
         let outputs = loop {
             let now = Instant::now();
             if now >= deadline {
-                let mut temp = Self::unready(step_id, pid, child, stdin, stdout_thread, stderr_thread);
+                let mut temp =
+                    Self::unready(step_id, pid, child, stdin, stdout_thread, stderr_thread);
                 temp.stop();
                 return Err(PreviewError::ReadyTimeout {
                     step_id: step_id.to_string(),
