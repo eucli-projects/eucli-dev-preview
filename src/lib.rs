@@ -35,12 +35,11 @@ pub fn run(cli: Cli) -> Result<()> {
         Commands::Preset(cmd) => match cmd.action {
             PresetSubcommand::Register(args) => {
                 let raw = read_preset_input(&args)?;
-                let preset: Preset = serde_json::from_str(&raw).map_err(|source| {
-                    PreviewError::Json {
+                let preset: Preset =
+                    serde_json::from_str(&raw).map_err(|source| PreviewError::Json {
                         context: "parse preset JSON".to_string(),
                         source,
-                    }
-                })?;
+                    })?;
                 let saved = store.register(preset, args.force)?;
                 println!(
                     "Registered preset `{}` ({} step(s)) in {}",

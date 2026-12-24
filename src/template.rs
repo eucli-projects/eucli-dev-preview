@@ -176,7 +176,10 @@ mod tests {
             "ignoredNull": null,
             "ignoredArr": [1, 2]
         }));
-        assert_eq!(flat.get("url").map(String::as_str), Some("http://127.0.0.1:8080"));
+        assert_eq!(
+            flat.get("url").map(String::as_str),
+            Some("http://127.0.0.1:8080")
+        );
         assert_eq!(flat.get("port").map(String::as_str), Some("8080"));
         assert_eq!(flat.get("headless").map(String::as_str), Some("true"));
         assert_eq!(flat.get("nested.token").map(String::as_str), Some("xyz"));

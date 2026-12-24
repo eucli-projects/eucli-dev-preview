@@ -86,10 +86,11 @@ pub fn load_action(repo_dir: &Path, action_name: &str) -> Result<ActionSpec> {
         context: format!("read {}", manifest_path.display()),
         source,
     })?;
-    let root: Value = serde_json::from_str(&content).map_err(|e| PreviewError::InvalidManifest {
-        path: manifest_path.clone(),
-        message: format!("invalid JSON: {e}"),
-    })?;
+    let root: Value =
+        serde_json::from_str(&content).map_err(|e| PreviewError::InvalidManifest {
+            path: manifest_path.clone(),
+            message: format!("invalid JSON: {e}"),
+        })?;
     let obj = root
         .as_object()
         .ok_or_else(|| PreviewError::InvalidManifest {

@@ -3,7 +3,10 @@
   "actions": {
     "build": "cargo build --release",
     "test": "cargo test",
-    "verify-static": "cargo clippy --all-targets -- -D warnings",
+    "fmt-check": "cargo fmt --all -- --check",
+    "clippy": "cargo clippy --all-targets -- -D warnings",
+    "doc-check": "edm check --strict .",
+    "verify-static": "cargo fmt --all -- --check && cargo clippy --all-targets -- -D warnings && edm check --strict .",
     "verify-unit": "cargo test"
   }
 }
