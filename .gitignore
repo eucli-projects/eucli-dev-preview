@@ -1,3 +1,20 @@
+# === Base (eucli-repo-base): 通用临时产物、本机私有配置与系统杂项 ===
+.tmp/
+.cache/
+.env
+.env.local
+.env.*.local
+*.local.json
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# === Overlay (eucli-test-base): 测试与验证产物 ===
+dist/
+*.test
+*.out
+coverage.*
+
+# === Overlay (Rust CLI): 构建产物与日志 ===
 /target/
 *.log
-.tmp/
