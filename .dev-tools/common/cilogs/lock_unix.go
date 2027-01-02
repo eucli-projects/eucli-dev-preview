@@ -5,11 +5,13 @@ package cilogs
 import (
 	"errors"
 	"os"
+	"runtime"
 	"syscall"
 )
 
 func tryExclusiveLock(f *os.File) (bool, error) {
 	err := syscall.Flock(int(f.Fd()), syscall.LOCK_EX|syscall.LOCK_NB)
+	runtime.KeepAlive(f)
 	if err == nil {
 		return true, nil
 	}
@@ -20,5 +22,7 @@ func tryExclusiveLock(f *os.File) (bool, error) {
 }
 
 func releaseExclusiveLock(f *os.File) error {
-	return syscall.Flock(int(f.Fd()), syscall.LOCK_UN)
+	err := syscall.Flock(int(f.Fd()), syscall.LOCK_UN)
+	runtime.KeepAlive(f)
+	return err
 }

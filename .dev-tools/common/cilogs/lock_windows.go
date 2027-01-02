@@ -5,6 +5,7 @@ package cilogs
 import (
 	"errors"
 	"os"
+	"runtime"
 	"syscall"
 	"unsafe"
 )
@@ -31,6 +32,7 @@ func tryExclusiveLock(f *os.File) (bool, error) {
 		0,
 		uintptr(unsafe.Pointer(&ov)),
 	)
+	runtime.KeepAlive(f)
 	if r1 != 0 {
 		return true, nil
 	}
@@ -43,6 +45,7 @@ func tryExclusiveLock(f *os.File) (bool, error) {
 func releaseExclusiveLock(f *os.File) error {
 	var ov syscall.Overlapped
 	r1, _, err := procUnlockFileEx.Call(f.Fd(), 0, 1, 0, uintptr(unsafe.Pointer(&ov)))
+	runtime.KeepAlive(f)
 	if r1 == 0 {
 		return err
 	}
